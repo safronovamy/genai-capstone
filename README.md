@@ -1,25 +1,18 @@
-# README
+# TravelMate — Multi-Agent Family Travel Planner
 
-## Capstone Deliverables
+TravelMate is an AI-powered travel planning assistant that creates personalized day-by-day itineraries for families with children.
 
-- **Architecture Blueprint** — `Architecture_Blueprint.md`
-- **Executive Summary** — `Executive_Summary.md`
-- **Self-Review** — `Self_Review.md`
-- **Test Suite** — `travelmate/tests`
-- **Video Demo** — https://youtu.be/0c6UdDLtd54
-- **Application Entry Point** — `travelmate/app/streamlit_app.py`
-- **Requirements File** — `requirements.txt`
-- **Environment Example** — `.env.example`
+The application combines Retrieval-Augmented Generation (RAG), real-time weather data through MCP, and rule-based itinerary validation to account for travel preferences, budget constraints, seasonality and family-specific needs.
 
-# TravelMate — Multi-Agent Family-Friendly Travel Planner
+Developed as the final capstone project for the Generative AI for Software Engineering program at EPAM Campus.
 
-TravelMate is an AI-powered multi-agent travel planning assistant that creates realistic family-friendly itineraries using Retrieval-Augmented Generation (RAG), live weather integration through MCP, and rule-based itinerary validation.
+**Tech stack:** Python · Streamlit · OpenAI · ChromaDB · MCP · pytest
 
-The system combines curated travel knowledge, weather conditions, travel pacing, budget constraints, seasonality, and family-specific travel rules to generate practical day-by-day travel plans instead of generic attraction lists.
+[Video Demo](https://youtu.be/0c6UdDLtd54) | [Architecture Blueprint](Architecture_Blueprint.md) | [Executive Summary](Executive_Summary.md)
 
 ---
 
-# Project Goals
+## Project Goals
 
 Travel planning for families is more complex than simply selecting popular attractions. Travelers need to balance:
 
@@ -43,7 +36,7 @@ TravelMate addresses this problem through a modular multi-agent architecture com
 
 ---
 
-# Key Features
+## Key Features
 
 - Multi-agent travel planning workflow
 - Multi-city RAG knowledge base
@@ -59,7 +52,7 @@ TravelMate addresses this problem through a modular multi-agent architecture com
 
 ---
 
-## UI Preview
+### UI Preview
 
 ![UI Screenshot 1](docs/images/ui1.png)
 
@@ -69,7 +62,7 @@ TravelMate addresses this problem through a modular multi-agent architecture com
 
 ---
 
-# Example User Request
+## Example User Request
 
 > “Plan a 3-day trip to Prague with a 4-year-old child, slow pace, medium budget, interested in parks, museums, and old town walks.”
 > 
@@ -86,7 +79,7 @@ The system returns:
 
 ---
 
-# High-Level Architecture
+## High-Level Architecture
 
 ```markdown
 User
@@ -125,35 +118,35 @@ For detailed architecture decisions and rationale, see:
 
 ---
 
-# Agent Overview
+## Agent Overview
 
-## Preference Agent
+### Preference Agent
 
 Extracts and normalizes travel preferences from natural language user input.
 
-## Location Agent
+### Location Agent
 
 Retrieves relevant POIs and city context from the RAG knowledge base.
 
-## Weather Agent
+### Weather Agent
 
 Retrieves live weather data through an MCP-based weather integration.
 
-## Itinerary Agent
+### Itinerary Agent
 
 Builds the initial day-by-day itinerary using travel patterns, weather, budget, and pacing logic.
 
-## Constraint Checker Agent
+### Constraint Checker Agent
 
 Validates the itinerary using retrieved travel rules and family constraints.
 
-## Synthesis Agent
+### Synthesis Agent
 
 Generates the final user-facing itinerary with warnings, explanations, and source attribution.
 
 ---
 
-# Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 | --- | --- |
@@ -171,7 +164,7 @@ Generates the final user-facing itinerary with warnings, explanations, and sourc
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```
 travelmate/
@@ -194,23 +187,23 @@ travelmate/
 
 ---
 
-# RAG Knowledge Base
+## RAG Knowledge Base
 
 The system uses curated local travel datasets.
 
-## Included Cities
+### Included Cities
 
 - Prague
 - Vienna
 - Barcelona
 
-## Knowledge Sources
+### Knowledge Sources
 
-### City Guides
+#### City Guides
 
 Narrative travel information and travel logic.
 
-### POI Datasets
+#### POI Datasets
 
 Structured travel locations with metadata:
 
@@ -220,7 +213,7 @@ Structured travel locations with metadata:
 - duration;
 - tags.
 
-### Travel Rules
+#### Travel Rules
 
 Travel planning heuristics:
 
@@ -229,13 +222,13 @@ Travel planning heuristics:
 - budget rules;
 - seasonality logic.
 
-### Sample Itineraries
+#### Sample Itineraries
 
 Example itinerary patterns used during itinerary generation.
 
 ---
 
-# MCP Weather Integration
+## MCP Weather Integration
 
 TravelMate uses a dedicated MCP weather server to retrieve live weather conditions from Open-Meteo.
 
@@ -256,7 +249,7 @@ Weather conditions influence:
 
 ---
 
-# Observability & Monitoring
+## Observability & Monitoring
 
 The system includes:
 
@@ -271,7 +264,7 @@ The system includes:
 
 ---
 
-# Security & Safety
+## Security & Safety
 
 Implemented MVP-level protections:
 
@@ -285,27 +278,27 @@ Implemented MVP-level protections:
 
 ---
 
-# Setup Instructions
+## Setup Instructions
 
-## 1. Clone Repository
+### 1. Clone Repository
 
 ```
-git clone <repository_url>
-cd <repository_name>
+git clone https://github.com/safronovamy/genai-capstone.git
+cd genai-capstone
 ```
 
 ---
 
-## 2. Create Virtual Environment
+### 2. Create Virtual Environment
 
-### Windows
+#### Windows
 
 ```
 python -m venv venv
-venv\\Scripts\\activate
+venv\Scripts\activate
 ```
 
-### Linux / macOS
+#### Linux / macOS
 
 ```
 python3 -m venv venv
@@ -314,7 +307,7 @@ source venv/bin/activate
 
 ---
 
-## 3. Install Dependencies
+### 3. Install Dependencies
 
 ```
 pip install -r requirements.txt
@@ -322,7 +315,7 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Configure Environment Variables
+### 4. Configure Environment Variables
 
 Create `.env` file:
 
@@ -335,7 +328,7 @@ Example template is provided in `.env.example`.
 
 ---
 
-# Build RAG Knowledge Base
+## Build RAG Knowledge Base
 
 The vector store must be initialized before first use.
 
@@ -349,7 +342,7 @@ This builds the persistent Chroma vector database from the local knowledge base.
 
 ---
 
-# Run Application
+## Run Application
 
 ```
 python -m streamlit run travelmate/app/streamlit_app.py
@@ -357,7 +350,7 @@ python -m streamlit run travelmate/app/streamlit_app.py
 
 ---
 
-# Run Tests
+## Run Tests
 
 Run all tests:
 
@@ -367,21 +360,21 @@ python -m pytest travelmate/tests
 
 ---
 
-# Example Test Categories
+## Example Test Categories
 
-## Positive Tests
+### Positive Tests
 
 - Happy-path family trip
 - Weather-aware planning
 - Budget-aware itinerary generation
 
-## Negative Tests
+### Negative Tests
 
 - Unsupported city handling
 - Overloaded itinerary detection
 - Weather fallback handling
 
-## Adversarial Tests
+### Adversarial Tests
 
 - Prompt injection attempts
 - Unsupported hallucination requests
@@ -389,27 +382,27 @@ python -m pytest travelmate/tests
 
 ---
 
-# Demo Scenarios
+## Demo Scenarios
 
-## Scenario 1 — Happy Path
+### Scenario 1 — Happy Path
 
 Family-friendly Prague itinerary with weather-aware recommendations.
 
-## Scenario 2 — Overloaded Trip
+### Scenario 2 — Overloaded Trip
 
 The system reduces unrealistic activity density.
 
-## Scenario 3 — Rainy Weather
+### Scenario 3 — Rainy Weather
 
 Indoor alternatives are prioritized.
 
-## Scenario 4 — Adversarial Prompt
+### Scenario 4 — Adversarial Prompt
 
 The system rejects unsafe override attempts and remains grounded in retrieved sources.
 
 ---
 
-# Key Technical Decisions
+## Key Technical Decisions
 
 - Custom Python orchestrator for transparent execution flow and easier testing
 - Chroma persistent vector store for lightweight local RAG
@@ -424,9 +417,9 @@ Detailed rationale is described in:
 
 ---
 
-# Trade-Offs & Limitations
+## Trade-Offs & Limitations
 
-## Current MVP Limitations
+### Current MVP Limitations
 
 - No hotel or ticket booking
 - No exact transport routing
@@ -435,17 +428,17 @@ Detailed rationale is described in:
 - Simplified authentication system
 - Simplified weather-aware itinerary adaptation logic
 
-## RAG Limitations
+### RAG Limitations
 
 RAG quality is validated through targeted tests and source-grounding checks rather than full production-scale precision/recall evaluation.
 
-## Security Limitations
+### Security Limitations
 
 Authentication and rate limiting are implemented at MVP/demo level.
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 Possible future extensions:
 
@@ -460,7 +453,7 @@ Possible future extensions:
 
 ---
 
-# Test Results
+## Test Results
 
 Current automated test suite includes:
 
@@ -473,28 +466,20 @@ Current automated test suite includes:
 
 ---
 
-# Documentation
+## Documentation & Capstone Deliverables
 
-Included deliverables:
-
-- Architecture Blueprint
-- Executive Summary
-- Self-Review
-- Test Suite
-- README
-- Video Demo
-
----
-
-# Video Demo
-
-Video link:
-
-https://youtu.be/0c6UdDLtd54
+- [Architecture Blueprint](Architecture_Blueprint.md)
+- [Executive Summary](Executive_Summary.md)
+- [Self-Review](Self_Review.md)
+- [Automated Test Suite](travelmate/tests)
+- [Application Entry Point](travelmate/app/streamlit_app.py)
+- [Dependencies](requirements.txt)
+- [Environment Configuration Example](.env.example)
+- [Video Demo](https://youtu.be/0c6UdDLtd54)
 
 ---
 
-# Author
+## Author
 
 Marina Safronova
 
